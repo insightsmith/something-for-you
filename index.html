@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <button id="sound" type="button" aria-pressed="false">Turn sound on</button>
   </div>
   <div id="panel">
-    <h1 id="head" tabindex="-1">This one's for you</h1>
+    <h1 id="head" tabindex="-1">For you, my beautiful wife! Besos!</h1>
     <p id="text" aria-live="polite">Pull the bow. Gently, or not.</p>
     <div id="choices"></div>
   </div>
@@ -340,7 +340,7 @@ const paperOff = () => {
 };
 const wrapWords = () => {
   const skip = paperOff;
-  if (st.on === -1) panel(word("to") ? "This one's for " + word("to") : "This one's for you", "Pull the bow. Gently, or not.", [], pullBow);
+  if (st.on === -1) panel("For you, my beautiful wife! Besos!", "Pull the bow. Gently, or not.", [], pullBow);
   if (st.on === 0) panel("Now rip it", "Swipe all over it. Nobody is saving this paper.", [], skip);
   if (st.on === 1) panel("Oh good. More paper", "It says socks. Do you trust it?", [], skip);
   if (st.on === 2) panel("That's no sock", "This layer looks like it has travelled. Keep going.", [], skip);
