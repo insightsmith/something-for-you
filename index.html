@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Something for you</title>
+<meta name="description" content="A present, wrapped and waiting for you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Something for you">
+<meta property="og:description" content="A present, wrapped and waiting for you.">
+<meta name="theme-color" content="#0b6f73">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='11' width='24' height='18' rx='2' fill='%23d81e4f'/%3E%3Cpath d='M14 11h4v18h-4zM4 17h24v4H4z' fill='%23ffc233'/%3E%3Cpath d='M16 11C9 1 3 9 16 11C29 9 23 1 16 11z' fill='%23ffc233'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--bg:#0b6f73;--ink:#fff;--btn:#ffc233;--btnink:#3a0b1d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 Figtree,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;transition:background-color .5s;-webkit-tap-highlight-color:transparent}
+main{min-height:100%;display:flex;flex-direction:column}
+#pic{position:relative;flex:1 1 260px;min-height:240px;overflow:hidden}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#cv:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+#panel{flex:none;width:100%;max-width:640px;margin:0 auto;padding:14px 20px 18px;text-align:center;min-height:218px;display:flex;flex-direction:column;align-items:center;gap:10px}
+h1,h2{font-family:"Lilita One","Arial Rounded MT Bold",Figtree,sans-serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(28px,7.6vw,40px);outline:0}
+h2{font-size:25px}
+p{margin:0;max-width:36em}
+#text{white-space:pre-line}
+button{font:700 17px/1.2 Figtree,"Segoe UI",Roboto,sans-serif;min-height:48px;padding:11px 20px;border-radius:26px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+#skip{background:none;color:inherit;font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px 14px;margin-top:auto}
+#sound{position:absolute;left:12px;top:12px;z-index:2;background:rgba(20,10,25,.62);color:#fff;font-size:15px;min-height:44px;padding:8px 16px}
+[hidden]{display:none!important}
+#inside{width:100%;max-width:720px;margin:0 auto;padding:4px 20px 48px;display:flex;flex-direction:column;gap:26px;align-items:center;text-align:center}
+#poem{padding:14px 0 18px;font-size:clamp(14px,4.5vw,22px);line-height:1.6}
+#poem p{margin:0 0 1.15em;max-width:none}
+#poem p:last-child{margin:0}
+#poem span{display:block;text-wrap:balance}
+#note{font-size:20px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+#ticket{width:100%;background:#ffc233;color:#3a0b1d;border-radius:10px;padding:24px 22px;text-align:left;position:relative}
+#ticket::before,#ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--bg)}
+#ticket::before{left:-13px}#ticket::after{right:-13px}
+#ticket dl{margin:14px 0 0;display:block}
+#ticket div{padding:9px 0;border-top:2px dashed #c9820f}
+#ticket dt{font-weight:700}
+#ticket dd{margin:0}
+.done #pic{flex:none;height:62vh;min-height:330px;max-height:660px}
+.done #cv{touch-action:pan-y}
+.done #panel{min-height:0;padding-bottom:24px}
+#setup{position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;background:#fff;color:#3a0b1d;overflow:auto;padding:20px}
+#setup form{max-width:480px;margin:0 auto}
+#setup label{display:block;font-weight:700;margin:16px 0 4px}
+#setup small{display:block;font-size:15px;font-weight:500}
+#setup input,#setup textarea{width:100%;font:500 17px/1.4 Figtree,"Segoe UI",Roboto,sans-serif;color:#3a0b1d;background:#fff;border:2px solid #b98a97;border-radius:8px;padding:10px 12px}
+#setup button{margin-top:20px}
+#setup button:focus-visible,#setup input:focus-visible,#setup textarea:focus-visible{outline-color:#0b6f73}
+@media(prefers-reduced-motion:reduce){body{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <div id="pic">
+    <canvas id="cv" tabindex="0" role="button" aria-label="A wrapped present with a big bow"></canvas>
+    <button id="sound" type="button" aria-pressed="false">Turn sound on</button>
+  </div>
+  <div id="panel">
+    <h1 id="head" tabindex="-1">This one's for you</h1>
+    <p id="text" aria-live="polite">Pull the bow. Gently, or not.</p>
+    <div id="choices"></div>
+    <button id="skip" type="button">Do this bit for me</button>
+  </div>
+  <section id="inside" hidden>
+    <div id="poem">
+      <p><span>We met in China, you and I,</span>
+<span>two strangers under one wide sky.</span>
+<span>Now half our lives we've shared the way,</span>
+<span>and I'd choose you again today.</span></p>
+      <p><span>We've chased adventures near and far,</span>
+<span>and home is anywhere we are.</span>
+<span>So here's the next: a mountain town</span>
+<span>where silver's melted, hammered down.</span></p>
+      <p><span>We'll each make one small silver band</span>
+<span>to wear through Patagonia, hand in hand:</span>
+<span>mine made by you, yours made by me.</span>
+<span>I love you. There's so much still to see.</span></p>
+    </div>
+    <p id="note" hidden></p>
+    <div id="ticket">
+      <h2>Good for one slightly wonky ring</h2>
+      <dl>
+        <div><dt>Made by</dt><dd>Me, for you. Then you make mine.</dd></div>
+        <div><dt>Where</dt><dd>A family silver workshop in Cusco, high in the Andes</dd></div>
+        <div><dt>What we do</dt><dd>Melt, roll, shape, solder and polish the silver ourselves, in about two and a half hours</dd></div>
+        <div><dt>Written inside</dt><dd>Whatever we like. Start thinking.</dd></div>
+        <div><dt>Halfway through</dt><dd>A hot drink and dessert</dd></div>
+        <div><dt>When</dt><dd>Date to follow</dd></div>
+      </dl>
+    </div>
+    <p>Tap the sky for fireworks. Tap the llama for attitude.</p>
+    <button id="again" type="button">Wrap it up again</button>
+  </section>
+</main>
+<div id="setup" role="dialog" aria-modal="true" aria-labelledby="setuphead" hidden>
+  <form id="setupform">
+    <h2 id="setuphead">Make it personal</h2>
+    <p>Leave anything blank and the page works without it. This is saved on this device only.</p>
+    <label for="f-to">Their name <small>On the gift tag</small></label>
+    <input id="f-to" maxlength="16" autocomplete="off">
+    <label for="f-words">Words for the last game <small>Up to 20 letters</small></label>
+    <input id="f-words" maxlength="20" autocomplete="off">
+    <label for="f-note">Your message <small>Shown at the very end</small></label>
+    <textarea id="f-note" rows="5" maxlength="600"></textarea>
+    <label for="f-from">Signed</label>
+    <input id="f-from" maxlength="30" autocomplete="off">
+    <button type="submit">Done</button>
+  </form>
+</div>
+<script>
+{
+/* ---------- Personal words. Fill these in to build them into the page for every device. ---------- */
+const GIFT = {to: "", words: "", note: "", from: ""};
+
+const $ = id => document.getElementById(id);
+const cv = $("cv"), g = cv.getContext("2d");
+const calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const TAU = Math.PI * 2, F = '"Lilita One","Arial Rounded MT Bold",sans-serif';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const seeded = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const blend = (a, b, t) => { const x = hex(a), y = hex(b); return "rgb(" + x.map((v, i) => Math.round(mix(v, y[i], clamp(t, 0, 1)))).join() + ")"; };
+
+let W = 0, H = 0, D = 1, U = 1;      // canvas size in css px, device scale, css px per drawing unit
+let now = 0, scene = "gift", st = {};
+let bits = [], pops = [], tweens = [], timers = [];
+const ptr = {x: 0, y: 0, down: false, t: 0};
+
+/* ---------- saved words ---------- */
+let mine = {};
+try { mine = JSON.parse(localStorage.getItem("gift-words") || "{}") || {}; } catch (e) {}
+const word = k => String(mine[k] || GIFT[k] || "").trim();
+
+/* ---------- time ---------- */
+const later = (ms, fn) => timers.push({at: now + ms, fn});
+const ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) * (2 - 2 * t) / 2;
+const bounce = t => { const s = 1.6, u = t - 1; return u * u * ((s + 1) * u + s) + 1; };
+const go = (o, k, to, ms, f = ease, end) => {
+  tweens = tweens.filter(w => !(w.o === o && w.k === k));
+  if (calm) ms = Math.min(ms, 60);
+  tweens.push({o, k, a: o[k], b: to, t: now, ms, f, end});
+};
+
+/* ---------- sound: made here, off until asked for ---------- */
+let ac = null, out = null, loud = false, roar = null;
+const startSound = () => {
+  const A = window.AudioContext || window.webkitAudioContext;
+  if (!A) return false;
+  if (!ac) {
+    ac = new A();
+    const comp = ac.createDynamicsCompressor();
+    out = ac.createGain(); out.gain.value = .32;
+    out.connect(comp); comp.connect(ac.destination);
+  }
+  ac.resume && ac.resume();
+  return true;
+};
+const note = (f, at = 0, len = .4, vol = .5, type = "sine") => {
+  if (!loud || !ac) return;
+  const t = ac.currentTime + at + .01, o = ac.createOscillator(), a = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  a.gain.setValueAtTime(.0001, t);
+  a.gain.exponentialRampToValueAtTime(vol, t + .008);
+  a.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(a); a.connect(out); o.start(t); o.stop(t + len + .05);
+};
+let hiss = null;
+const noise = (len, freq, vol, loop) => {
+  if (!loud || !ac) return null;
+  if (!hiss) {
+    hiss = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = hiss.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), a = ac.createGain(), t = ac.currentTime;
+  s.buffer = hiss; s.loop = !!loop; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = .8;
+  a.gain.setValueAtTime(vol, t);
+  if (!loop) a.gain.exponentialRampToValueAtTime(.0001, t + len);
+  s.connect(f); f.connect(a); a.connect(out); s.start(t, loop ? 0 : Math.random() * .5);
+  if (!loop) s.stop(t + len + .02);
+  return {s, a};
+};
+const sfx = {
+  rip: () => noise(.16, rnd(1800, 3400), .7),
+  pop: () => { note(280, 0, .12, .5, "triangle"); note(520, .06, .2, .4, "triangle"); },
+  tink: () => { const f = rnd(1500, 1900); note(f, 0, .5, .4); note(f * 2.76, 0, .25, .18); note(190, 0, .07, .6, "triangle"); },
+  rub: () => noise(.07, 5200, .22),
+  hum: () => { note(180, 0, .3, .5, "triangle"); note(150, .18, .5, .5, "triangle"); },
+  shine: () => [1047, 1319, 1568, 2093].forEach((f, i) => note(f, i * .07, .7, .22)),
+  boom: () => { note(90, 0, .3, .5); noise(.4, 900, .25); },
+  tune: () => {
+    const s = [220, 261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
+    [5, 6, 8, 6, 5, 4, 5, -1, 5, 6, 8, 7, 6, 5, 6, -1, 8, 8, 7, 6, 5, 4, 3, 4, 5, 4, 3, 1, 5, -1, 5].forEach((n, i) => {
+      if (n >= 0) { note(s[n], i * .21, .55, .34, "triangle"); note(s[n] * 2, i * .21, .22, .09); }
+      if (i % 4 === 0) note(s[[0, 1, 3, 0, 2, 3, 0, 0][i / 4]] / 2, i * .21, .8, .4, "triangle");
+    });
+  }
+};
+const fire = on => {
+  if (on && !roar) roar = noise(1, 480, .5, true);
+  if (!on && roar) { try { roar.s.stop(); } catch (e) {} roar = null; }
+};
+
+/* ---------- drawing helpers ---------- */
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+const oval = (c, x, y, a, b, r = 0) => { c.beginPath(); c.ellipse(x, y, Math.max(0, a), Math.max(0, b), r, 0, TAU); };
+const poly = (c, p) => { c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };
+const fill = (c, s) => { c.fillStyle = s; c.fill(); };
+const line = (c, s, w) => { c.strokeStyle = s; c.lineWidth = w; c.lineCap = c.lineJoin = "round"; c.stroke(); };
+const grad = (c, x0, y0, x1, y1, ...s) => { const q = c.createLinearGradient(x0, y0, x1, y1); s.forEach((v, i) => q.addColorStop(i / (s.length - 1), v)); return q; };
+const star = (c, x, y, r, k = .45, n = 5, rot = -Math.PI / 2) => { const p = []; for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, q = i % 2 ? r * k : r; p.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); } poly(c, p); };
+const woven = (c, x, y, w, h, u = 1) => {   // striped cloth with small diamonds
+  const rows = [["#c2164b", 14], ["#ffc233", 5], ["#0fa39a", 18], ["#fff3df", 4], ["#e8447a", 12], ["#3a0b1d", 5], ["#ff7a2f", 16], ["#ffc233", 4]];
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  let q = y, i = 0;
+  while (q < y + h) {
+    const [col, t] = rows[i % rows.length], b = t * u;
+    c.fillStyle = col; c.fillRect(x, q, w, b + .6);
+    if (t > 11) { c.fillStyle = i % 3 ? "#fff3df" : "#ffc233"; const e = b * .34; for (let k = x + b * .6; k < x + w + b; k += b * 1.15) { poly(c, [[k, q + b / 2 - e], [k + e, q + b / 2], [k, q + b / 2 + e], [k - e, q + b / 2]]); c.fill(); } }
+    q += b; i++;
+  }
+  c.restore();
+};
+const rays = (a, b, cx, cy, n = 22) => {
+  g.fillStyle = a; g.fillRect(-W, -H, W * 3, H * 3);
+  const R = Math.hypot(W, H) / U; g.fillStyle = b;
+  for (let i = 0; i < n; i += 2) { const p = i * TAU / n + .1; poly(g, [[cx, cy], [cx + Math.cos(p) * R, cy + Math.sin(p) * R], [cx + Math.cos(p + TAU / n) * R, cy + Math.sin(p + TAU / n) * R]]); g.fill(); }
+};
+const floor = (y, col) => { const w = W / U; g.beginPath(); g.moveTo(-w, y + 14); g.quadraticCurveTo(0, y - 14, w, y + 14); g.lineTo(w, H); g.lineTo(-w, H); g.closePath(); fill(g, col); };
+const silver = (c, x, y, R, T, turn = 0) => {   // a ring seen front on
+  const o = R + T / 2, i = R - T / 2;
+  const band = () => { c.beginPath(); c.arc(x, y, o, 0, TAU); c.arc(x, y, i, TAU, 0, true); c.closePath(); };
+  const dx = Math.cos(.9 + turn) * o, dy = Math.sin(.9 + turn) * o;
+  band(); fill(c, grad(c, x - dx, y - dy, x + dx, y + dy, "#ffffff", "#c3ced9", "#f4f8fb", "#8b99a8", "#dfe7ee", "#76848f", "#e9eff4"));
+  c.beginPath(); c.arc(x, y, o - T * .07, 0, TAU); line(c, "rgba(255,255,255,.75)", T * .07);
+  c.beginPath(); c.arc(x, y, i + T * .06, 0, TAU); line(c, "rgba(52,66,82,.55)", T * .11);
+  c.beginPath(); c.arc(x, y, o, 0, TAU); line(c, "rgba(52,66,82,.7)", T * .05);
+  c.beginPath(); c.arc(x, y, R + T * .16, 3.5 + turn, 4.5 + turn); line(c, "rgba(255,255,255,.95)", T * .13);
+};
+const glint = (x, y, r) => { g.fillStyle = "#fff"; star(g, x, y, r, .16, 4); g.fill(); };
+
+/* ---------- confetti, scraps, sparks ---------- */
+const toss = (n, x, y, o = {}) => {
+  if (calm) n = Math.ceil(n / 5);
+  for (let i = 0; i < n && bits.length < 420; i++) {
+    const a = rnd(o.a0 ?? 0, o.a1 ?? TAU), v = rnd(o.v0 ?? 40, o.v1 ?? 260);
+    bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: o.g ?? 420, r: rnd(TAU), vr: rnd(-8, 8), s: rnd(o.s0 ?? 4, o.s1 ?? 10), c: pick(o.c || PARTY), life: rnd(.7, 1) * (o.life ?? 1.6), t: 0, k: o.k || "scrap", drag: o.drag ?? .8});
+  }
+};
+const PARTY = ["#ffc233", "#e8447a", "#0fa39a", "#fff3df", "#ff7a2f", "#c2164b"];
+const drawBits = dt => {
+  for (const b of bits) {
+    b.t += dt; b.vy += b.g * dt; const d = Math.pow(b.drag, dt * 3); b.vx *= d; b.vy *= d;
+    b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt;
+    g.globalAlpha = clamp((b.life - b.t) * 3, 0, 1); g.fillStyle = b.c;
+    if (b.k === "spark") { oval(g, b.x, b.y, b.s * .5, b.s * .5); g.fill(); }
+    else { g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.scale(1, Math.cos(b.t * 7 + b.r)); g.fillRect(-b.s / 2, -b.s / 3, b.s, b.s * .66); g.restore(); }
+  }
+  g.globalAlpha = 1; bits = bits.filter(b => b.t < b.life);
+};
+const say = (txt, x, y, size = 30) => { pops = []; pops.push({txt, x, y, size, t: 0}); };
+const drawPops = dt => {
+  for (const p of pops) {
+    p.t += dt; const k = calm ? 1 : clamp(p.t * 7, 0, 1), a = clamp((1.7 - p.t) * 3, 0, 1);
+    g.font = p.size + "px " + F; g.textAlign = "center"; g.textBaseline = "middle";
+    const w = g.measureText(p.txt).width / 2 + 8, lim = Math.max(0, W / U / 2 - w), x = clamp(p.x, -lim, lim);
+    g.save(); g.globalAlpha = a; g.translate(x, p.y - (calm ? 0 : p.t * 16)); g.scale(mix(.5, 1, k), mix(.5, 1, k));
+    g.strokeStyle = "#3a0b1d"; g.lineWidth = 8; g.lineJoin = "round"; g.strokeText(p.txt, 0, 0); g.fillStyle = "#fff"; g.fillText(p.txt, 0, 0); g.restore();
+  }
+  pops = pops.filter(p => p.t < 1.7);
+};
+
+/* ---------- the panel under the picture ---------- */
+const COL = {gift: ["#0b6f73", "#fff"], clue: ["#f2a413", "#3a0b1d"], forge: ["#5c0c2a", "#fff"], polish: ["#084f58", "#fff"], reveal: ["#a5123f", "#fff"]};
+const panel = (head, text, btns = [], skip = null) => {
+  const had = $("choices").contains(document.activeElement) || document.activeElement === $("skip");
+  $("head").textContent = head; $("text").textContent = text; $("text").hidden = !text;
+  $("choices").replaceChildren(...btns.map(([label, fn]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = fn; return b; }));
+  $("choices").hidden = !btns.length;
+  $("skip").hidden = !skip; $("skip").onclick = skip;
+  if (had) $("head").focus({preventScroll: true});
+};
+const setScene = (name, data, label) => {
+  scene = name; st = data; ptr.down = false; fire(false);
+  const c = COL[name] || COL.forge;
+  document.body.style.setProperty("--bg", c[0]); document.body.style.setProperty("--ink", c[1]);
+  document.body.style.setProperty("--btn", name === "clue" ? "#3a0b1d" : "#ffc233"); document.body.style.setProperty("--btnink", name === "clue" ? "#fff" : "#3a0b1d");
+  cv.setAttribute("aria-label", label);
+};
+
+/* ================= 1. the present ================= */
+const BX = -120, BY = -92, BW = 240, BH = 216;             // the present, lid included
+const PAPERS = [
+  {c: ["#d81e4f", "#fff3df", "#ffc233"], art(c) { c.fillStyle = "#d81e4f"; c.fillRect(BX - 10, BY - 10, BW + 20, BH + 20); for (let j = 0; j < 7; j++) for (let i = 0; i < 7; i++) { const x = BX + 14 + i * 38 + (j % 2) * 19, y = BY + 12 + j * 35; if ((i + j) % 3) { c.fillStyle = "#ffc233"; star(c, x, y, 9); c.fill(); } else { c.fillStyle = "#fff3df"; poly(c, [[x, y - 14], [x + 10, y + 1], [x - 10, y + 1]]); c.fill(); poly(c, [[x, y - 6], [x + 13, y + 11], [x - 13, y + 11]]); c.fill(); c.fillRect(x - 2.5, y + 11, 5, 5); } } }},
+  {c: ["#c99a63", "#e2bd8c", "#fff3df"], art(c) { c.fillStyle = "#d3a56d"; c.fillRect(BX - 10, BY - 10, BW + 20, BH + 20); c.save(); c.rotate(-.16); c.font = "25px " + F; c.textAlign = "left"; c.textBaseline = "middle"; const t = ["just socks", "really, socks", "stop here", "sensible socks", "still socks"]; for (let j = 0; j < 9; j++) for (let i = 0; i < 4; i++) { c.fillStyle = j % 2 ? "#8d2342" : "#6d4218"; c.fillText(t[(i * 2 + j) % 5], -230 + i * 172 + (j % 2) * -70, -140 + j * 36); } c.restore(); }},
+  {c: ["#c2164b", "#0fa39a", "#ffc233", "#ff7a2f"], art(c) { woven(c, BX - 10, BY - 10, BW + 20, BH + 20, 1.15); }}
+];
+const boxPath = c => { c.beginPath(); c.rect(-120, -92, 240, 42); c.rect(-110, -50, 220, 174); };
+const boxShade = c => {
+  c.fillStyle = "rgba(40,5,25,.26)"; c.fillRect(-110, -50, 220, 11);
+  c.fillStyle = "rgba(40,5,25,.16)"; c.fillRect(64, -50, 46, 174); c.fillRect(74, -92, 46, 42);
+  c.fillStyle = "rgba(255,255,255,.28)"; c.fillRect(-120, -92, 240, 4);
+};
+const paperOver = i => {                                    // paper i with everything torn so far cut out
+  const L = st.paper[i], k = U * D;
+  if (!L.cv || L.k !== k) {
+    L.k = k; L.cv = document.createElement("canvas"); L.cv.width = Math.ceil((BW + 20) * k); L.cv.height = Math.ceil((BH + 20) * k);
+    const c = L.c = L.cv.getContext("2d"); c.setTransform(k, 0, 0, k, -(BX - 10) * k, -(BY - 10) * k);
+    c.save(); boxPath(c); c.clip(); PAPERS[i].art(c); boxShade(c); c.restore();
+    L.rips.forEach(p => cut(c, p));
+  }
+  return L;
+};
+const cut = (c, r) => { c.globalCompositeOperation = "source-atop"; poly(c, r.map(p => [p[0], p[1]])); line(c, "#fffaf0", 9); c.globalCompositeOperation = "destination-out"; c.fillStyle = "#000"; c.fill(); c.globalCompositeOperation = "source-over"; };
+const rip = (x, y) => {
+  const L = paperOver(st.on), p = [], r = 27;
+  for (let i = 0; i < 13; i++) { const a = i / 13 * TAU, q = r * rnd(.72, 1.22); p.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); }
+  L.rips.push(p); cut(L.c, p);
+  L.cells = L.cells.filter(q => Math.hypot(q[0] - x, q[1] - y) > r);
+  toss(2, x, y, {c: PAPERS[st.on].c, v0: 60, v1: 200, s0: 8, s1: 18, a0: Math.PI, a1: TAU, life: 1.2});
+  if (now - st.rs > 70) { st.rs = now; sfx.rip(); }
+  if (L.cells.length < L.total * .42) paperOff();
+};
+const paperOff = () => {
+  if (st.busy) return; st.busy = true;
+  toss(34, 0, 20, {c: PAPERS[st.on].c, s0: 12, s1: 26, v1: 380}); sfx.rip(); sfx.pop();
+  go(st, "fade", 0, 260, ease, () => { st.fade = 1; st.on++; st.busy = false; wrapWords(); });
+};
+const wrapWords = () => {
+  const skip = paperOff;
+  if (st.on === -1) panel(word("to") ? "This one's for " + word("to") : "This one's for you", "Pull the bow. Gently, or not.", [], pullBow);
+  if (st.on === 0) panel("Now rip it", "Swipe all over it. Nobody is saving this paper.", [], skip);
+  if (st.on === 1) panel("Oh good. More paper", "It says socks. Do you trust it?", [], skip);
+  if (st.on === 2) panel("That's no sock", "This layer looks like it has travelled. Keep going.", [], skip);
+  if (st.on === 3) { panel("The box just moved", "Tap it, if you dare.", [["Open the box", popBox]]); cv.setAttribute("aria-label", "A cardboard box with eyes looking out of two holes"); }
+};
+const pullBow = () => { if (st.busy) return; st.busy = true; sfx.rip(); toss(16, 0, -110, {c: ["#ffc233", "#ffe08a"]}); go(st, "bow", 1, 620, ease, () => { st.on = 0; st.busy = false; wrapWords(); }); };
+const popBox = () => {
+  if (st.busy) return; st.busy = true; sfx.pop(); toss(60, 0, -60, {a0: -2.6, a1: -.5, v0: 160, v1: 480});
+  panel("Whoa", "", []); go(st, "lid", 1, 700, ease);
+  go(st, "up", 1, 800, bounce, startClues);
+};
+const startGift = () => {
+  const cells = []; for (let y = -84; y < 122; y += 17) for (let x = -112; x < 114; x += 17) if (y < -52 || Math.abs(x) < 106) cells.push([x, y]);
+  setScene("gift", {on: -1, bow: 0, lid: 0, up: 0, fade: 1, busy: false, rs: 0, paper: PAPERS.map(() => ({rips: [], cells: cells.slice(), total: cells.length}))}, "A wrapped present with a big bow");
+  document.body.classList.remove("done"); $("inside").hidden = true; wrapWords(); fit();
+};
+const ribbon = c => { c.fillStyle = "#ffc233"; c.fillRect(-15, -92, 30, 216); c.fillRect(-110, 22, 220, 28); c.fillStyle = "#e09a10"; c.fillRect(9, -92, 6, 216); c.fillRect(-110, 44, 220, 6); };
+const bow = (c, t) => {
+  c.save(); c.translate(0, -94); c.scale(1 + t * .5, 1 - t * .55);
+  for (const s of [-1, 1]) {
+    c.save(); c.scale(s, 1); c.rotate(-t * .5);
+    c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(14, 26, 40, 40, 58, 34); c.lineTo(50, 14); c.lineTo(0, -6); c.closePath(); fill(c, "#e09a10");
+    c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(20, -66, 92, -62, 84, -20); c.bezierCurveTo(78, 12, 30, 12, 0, 0); c.closePath(); fill(c, "#ffc233");
+    c.beginPath(); c.moveTo(14, -7); c.bezierCurveTo(34, -40, 74, -40, 68, -19); c.bezierCurveTo(62, 0, 34, 2, 14, -7); c.closePath(); fill(c, "#b9720a");
+    c.restore();
+  }
+  rr(c, -15, -16, 30, 28, 9); fill(c, "#ffd978"); c.restore();
+};
+const tag = c => {
+  c.save(); c.translate(84, -92); c.rotate(.2 + (calm ? 0 : Math.sin(now / 700) * .05));
+  c.beginPath(); c.moveTo(-66, 2); c.quadraticCurveTo(-30, -14, 0, 14); line(c, "#fff3df", 2.5);
+  poly(c, [[0, 4], [16, 18], [16, 98], [-52, 98], [-52, 18], [-36, 4]]); c.save(); c.translate(3, 4); fill(c, "rgba(40,5,25,.3)"); c.restore(); poly(c, [[0, 4], [16, 18], [16, 98], [-52, 98], [-52, 18], [-36, 4]]); fill(c, "#fff3df");
+  oval(c, -18, 17, 5, 5); fill(c, "#0b6f73");
+  const n = word("to") || "you"; c.fillStyle = "#c2164b"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = "17px " + F; c.fillText("For", -18, 42);
+  let z = 30; c.font = z + "px " + F; const w = c.measureText(n).width; if (w > 58) c.font = (z = z * 58 / w) + "px " + F; c.fillText(n, -18, 68); c.restore();
+};
+const carton = (c, front) => {                              // plain box; front leaves out the lid
+  c.fillStyle = "#cf955a"; c.fillRect(-110, -50, 220, 174); c.fillStyle = "rgba(60,20,10,.2)"; c.fillRect(64, -50, 46, 174); c.fillRect(-110, -50, 220, front ? 5 : 11);
+  c.save(); c.translate(-62, 92); c.rotate(Math.PI); c.fillStyle = "#7a3f16"; c.font = "17px " + F; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("this way up", 0, 0); poly(c, [[-9, -16], [9, -16], [0, -32]]); c.fill(); c.restore();
+};
+const cartonLid = c => { c.fillStyle = "#dea76c"; c.fillRect(-120, -92, 240, 42); c.fillStyle = "rgba(60,20,10,.18)"; c.fillRect(74, -92, 46, 42); c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(-120, -92, 240, 4); };
+const peepers = c => { const bl = !calm && (now % 3100) < 130, dx = calm ? 0 : Math.sin(now / 900) * 5; for (const x of [-26, 26]) { oval(c, x, 8, 20, 17); fill(c, "#2c0a14"); if (!bl) { oval(c, x + dx * .4, 9, 12, 12); fill(c, "#fff"); oval(c, x + dx, 10, 6, 7); fill(c, "#2c0a14"); } } };
+const drawGift = () => {
+  rays("#0fa39a", "#17b3a8", 0, 10); floor(96, "#0b6f73");
+  g.save(); g.translate(0, 4);
+  const wob = st.on === 3 && !st.busy && !calm ? Math.sin(now / 60) * ((now % 1700) < 380 ? 2.4 : 0) : 0;
+  oval(g, 10, 126, 142, 13); fill(g, "rgba(3,50,55,.45)");
+  g.translate(wob, 0);
+  if (st.up > 0) { g.save(); g.beginPath(); g.rect(-300, -400, 600, 522); g.clip(); g.translate(0, mix(150, 0, st.up)); llama(g, {fake: 1}); g.restore(); }
+  if (st.on < 3) {
+    if (st.on < 2) { g.save(); boxPath(g); g.clip(); PAPERS[st.on + 1 < 1 ? 0 : st.on + 1].art(g); boxShade(g); g.restore(); }
+    else { carton(g); cartonLid(g); peepers(g); }
+    if (st.on >= 0) { const L = paperOver(st.on); g.globalAlpha = st.fade; g.drawImage(L.cv, BX - 10, BY - 10, L.cv.width / L.k, L.cv.height / L.k); g.globalAlpha = 1; }
+    if (st.on < 0) { g.globalAlpha = 1 - st.bow; g.save(); g.translate(0, st.bow * 60); ribbon(g); bow(g, st.bow); tag(g); g.restore(); g.globalAlpha = 1; }
+  } else {
+    carton(g, st.lid > 0); if (!st.up) peepers(g);
+    if (st.lid < 1) { g.save(); g.translate(st.lid * 190, -st.lid * 260); g.rotate(st.lid * 2.4); cartonLid(g); g.restore(); }
+  }
+  g.restore();
+};
+
+/* ================= the "reindeer" ================= */
+const llama = (c, o = {}) => {
+  const fake = o.fake || 0, L = o.L || 0, R = o.R || 0, N = o.N || 0, bl = !calm && ((now + 900) % 3700) < 140, talk = o.talk && !calm ? Math.abs(Math.sin(now / 90)) : 0;
+  const wool = "#fff6ea", sh = "#e6cdbb", dark = "#3a1420";
+  c.save();
+  for (const s of [-1, 1]) { c.save(); c.scale(s, 1); c.beginPath(); c.moveTo(20, -100); c.bezierCurveTo(22, -132, 40, -160, 54, -160); c.bezierCurveTo(62, -140, 58, -112, 42, -90); c.closePath(); fill(c, wool); c.beginPath(); c.moveTo(30, -104); c.bezierCurveTo(32, -128, 43, -146, 51, -148); c.bezierCurveTo(54, -134, 50, -112, 40, -98); c.closePath(); fill(c, "#f0a7a4"); c.restore(); }
+  const fluff = (pts, col, dx = 0) => { c.fillStyle = col; c.beginPath(); pts.forEach(([x, y, r]) => { c.moveTo(x + dx + r, y); c.arc(x + dx, y, r, 0, TAU); }); c.fill(); };
+  const neck = []; for (let i = 0; i < 8; i++) { const y = -24 + i * 22, w = 34 + i * 3.4; neck.push([-w, y, 17], [w, y, 17]); }
+  fluff(neck.filter((_, i) => i % 2), sh, 3); fluff(neck.filter((_, i) => i % 2 === 0), wool);
+  poly(c, [[-36, -40], [36, -40], [62, 150], [-62, 150]]); fill(c, wool); poly(c, [[20, -30], [38, -30], [66, 150], [38, 150]]); fill(c, sh);
+  oval(c, 0, 0, 40, 20); fill(c, "rgba(150,90,80,.25)");
+  c.save(); c.beginPath(); c.moveTo(-60, 26); c.quadraticCurveTo(0, 58, 60, 26); c.lineTo(63, 56); c.quadraticCurveTo(0, 92, -63, 56); c.closePath(); c.clip(); woven(c, -70, 24, 140, 70, .72); c.restore();
+  for (let i = -3; i <= 3; i++) { const x = i * 17, y = 74 - Math.abs(i) * 4.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 12); line(c, i % 2 ? "#ffc233" : "#e8447a", 5); }
+  oval(c, 0, -62, 47, 54); fill(c, wool); c.save(); c.clip(); oval(c, 46, -44, 30, 62); fill(c, sh); c.restore();
+  fluff([[-34, -92, 16], [-18, -106, 19], [2, -112, 21], [20, -106, 18], [35, -92, 15], [-6, -95, 17], [12, -93, 15]], wool); fluff([[33, -90, 7], [22, -88, 6], [-2, -86, 6], [10, -84, 5]], sh);
+  oval(c, 0, -33, 31, 25); fill(c, "#fffdf8"); oval(c, 0, -25, 26, 16); fill(c, "#f7e4d5");
+  c.beginPath(); c.moveTo(-9, -43); c.quadraticCurveTo(0, -38, 9, -43); c.moveTo(0, -40); c.lineTo(0, -31); line(c, dark, 3.4);
+  if (talk > .25) { oval(c, 0, -23, 9, 3 + talk * 6); fill(c, dark); } else { c.beginPath(); c.moveTo(-13, -28); c.quadraticCurveTo(-6, -21, 0, -30); c.quadraticCurveTo(6, -21, 13, -28); line(c, dark, 3); }
+  for (const s of [-1, 1]) {
+    const x = s * 28;
+    if (bl) { c.beginPath(); c.moveTo(x - 9, -64); c.quadraticCurveTo(x, -58, x + 9, -64); line(c, dark, 3.5); }
+    else { oval(c, x, -66, 9.5, 11); fill(c, dark); oval(c, x - 3, -70, 3.4, 3.8); fill(c, "#fff"); oval(c, x + 3, -62, 1.7, 1.7); fill(c, "#fff"); }
+    c.beginPath(); for (const k of [0, 1, 2]) { c.moveTo(x + s * (5 + k * 2.4), -74 + k * 4); c.lineTo(x + s * (12 + k * 2.6), -81 + k * 5); } line(c, dark, 2.4);
+    oval(c, s * 34, -45, 8, 5); fill(c, "rgba(240,130,130,.45)");
+  }
+  if (o.tassel) for (const s of [-1, 1]) { oval(c, s * 52, -128, 7, 7); fill(c, "#e8447a"); c.beginPath(); for (const k of [-4, 0, 4]) { c.moveTo(s * 52, -124); c.lineTo(s * 52 + k, -102); } line(c, "#c2164b", 3.6); }
+  if (fake) {
+    for (const [s, q] of [[-1, L], [1, R]]) if (q < 2) {
+      c.save(); c.translate(s * 23, -110 + Math.max(0, q - 1) * 330); c.scale(s, 1); c.rotate(.12 + Math.min(q, 1) * 1.25 + Math.max(0, q - 1) * 2);
+      c.beginPath(); c.moveTo(0, 6); c.bezierCurveTo(4, -24, 26, -36, 25, -68); c.moveTo(10, -26); c.bezierCurveTo(8, -40, 2, -48, 2, -58); c.moveTo(22, -46); c.bezierCurveTo(34, -48, 42, -56, 44, -66); line(c, "#6e3b1c", 13); line(c, "#9a5b2e", 7); c.restore();
+    }
+    if (L < 2) { c.beginPath(); c.moveTo(-42, -96); c.quadraticCurveTo(0, -126, 42, -96); line(c, "#1f7a45", 7); }
+    if (N < 2) { const y = -45 + Math.min(N, 1) * 38 + Math.max(0, N - 1) * 300, x = Math.min(N, 1) * 10; if (N <= 1) { c.beginPath(); c.moveTo(-45, -72); c.quadraticCurveTo(-24, y + 2, x, y); c.quadraticCurveTo(26, y + 2, 45, -72); line(c, "#fff", 1.6); } oval(c, x, y, 15, 14); fill(c, "#e0213c"); oval(c, x + 3, y + 3, 11, 10); fill(c, "#ef3350"); oval(c, x - 5, y - 5, 4, 3); fill(c, "#fff"); }
+  }
+  c.restore();
+};
+
+/* ================= 2. three questions ================= */
+const CLUES = [
+  {q: "Question one", t: "Your present lives where people grow thousands of kinds of potato. Where is that?", a: [["Ireland", "Lovely guess. Wrong potatoes."], ["The bottom of a pantry", "Those have grown legs. Leave them."], ["Up a mountain", "Lucky guess. Suspiciously lucky."]]},
+  {q: "Question two", t: "It's about 3,400 metres up. What do you pack?", a: [["A warm jumper", "Sensible. My coat is, of course, reindeer."], ["A spare lung", "They don't fit in carry-on. I've tried."], ["Thongs", "Bold. Your toes send their regards."]]},
+  {q: "Last question", t: "You'll need two hands, a hammer and some fire. What's the plan?", a: [["Dinner", "I'd like to leave now, please."], ["Revenge", "On whom? No, don't tell me."], ["Making something", "I have said far too much."]]}
+];
+const startClues = () => {
+  setScene("clue", {i: -1, L: 0, R: 0, N: 0, talk: 1, hop: 0}, "A llama in fake antlers and a red clown nose, standing in the box");
+  later(1500, () => { st.talk = 0; });
+  sfx.hum();
+  panel("Hello. I am a reindeer", "A normal one. I guard the present. Answer three questions and I'll let you have it.", [["Of course you are", () => ask(0)]]);
+};
+const chat = ms => { const s = st; s.talk = 1; sfx.hum(); later(ms, () => { s.talk = 0; }); };
+const ask = i => { st.i = i; chat(1100); const c = CLUES[i]; panel(c.q, c.t, c.a.map(([label, reply]) => [label, () => answer(i, label, reply)])); };
+const answer = (i, label, reply) => {
+  chat(900); go(st, "hop", 1, 260, ease, () => go(st, "hop", 0, 260));
+  if (i === 0) { go(st, "L", 1, 700, bounce); panel(reply, "Ignore the antler. It does that.", [["Next question", () => ask(1)]]); }
+  if (i === 1) { go(st, "N", 1, 700, bounce); panel(reply, "My nose is fine. Noses move.", [["Next question", () => ask(2)]]); }
+  if (i === 2) { go(st, "L", 2, 700); go(st, "R", 2, 800); go(st, "N", 2, 700); sfx.pop(); toss(24, 0, -90, {c: ["#9a5b2e", "#e0213c", "#1f7a45"]}); cv.setAttribute("aria-label", "A llama, no longer pretending to be a reindeer"); panel(reply, "Fine. I'm a llama. The antlers were on special.\nYour present isn't finished, though. You have to make it.", [["Hand me the hammer", startMelt]]); }
+};
+const drawClue = () => {
+  rays("#ffc233", "#ffcf57", 0, 0); floor(120, "#f2a413");
+  oval(g, 10, 172, 142, 13); fill(g, "rgba(120,60,0,.35)");
+  g.save(); g.translate(0, 12 - st.hop * 16); g.rotate(calm ? 0 : Math.sin(now / 1100) * .018); llama(g, {fake: 1, L: st.L, R: st.R, N: st.N, talk: st.talk, tassel: st.L >= 2}); g.restore();
+  g.save(); g.translate(0, 50); g.beginPath(); g.rect(-130, 34, 260, 92); g.clip(); g.translate(0, 84); g.fillStyle = "#cf955a"; g.fillRect(-110, -50, 220, 174); g.fillStyle = "rgba(60,20,10,.2)"; g.fillRect(64, -50, 46, 174); g.fillStyle = "#e3b27b"; g.fillRect(-110, -50, 220, 7); g.fillStyle = "#7a3f16"; g.font = "19px " + F; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("one (1) reindeer", -22, 2); g.restore();
+};
+
+/* ================= 3. melt ================= */
+const HEAT = [[0, "Room temperature"], [.06, "Seat belt buckle, January"], [.25, "Roast potatoes"], [.45, "Pizza oven"], [.7, "Nearly there"], [.93, "It's going"]];
+const LUMPS = [[-34, 4, 27], [6, -12, 32], [38, 6, 24], [-6, 12, 26], [22, 14, 20]];
+const startMelt = () => {
+  setScene("melt", {t: 0, done: false, tip: 0}, "A lump of silver in a clay bowl, waiting for a flame");
+  document.body.style.setProperty("--bg", COL.forge[0]);
+  panel("First, melt this lump", "Hold your finger on it and don't let go.", [], () => { go(st, "t", 1, 900, ease, melted); });
+};
+const melted = () => { if (st.done) return; st.done = true; st.t = 1; fire(false); sfx.shine(); toss(26, 0, 20, {k: "spark", c: ["#fff", "#ffd978", "#ff7a2f"], g: 160}); panel("That's 961 degrees", "The melting point of silver, and about how your finger feels.", [["Now what?", startHammer]]); };
+const workshop = () => {
+  const w = W / U / 2 + 4, h = H / U / 2 + 4;
+  g.fillStyle = grad(g, 0, -h, 0, h, "#8d1740", "#731035"); g.fillRect(-w, -h, w * 2, h * 2);
+  rr(g, -70, -178, 140, 104, 52); fill(g, "#4a0820"); g.save(); rr(g, -62, -171, 124, 94, 46); g.clip(); g.fillStyle = grad(g, 0, -171, 0, -77, "#0b6f73", "#3fb5a4"); g.fillRect(-70, -180, 140, 110); poly(g, [[-80, -76], [-30, -132], [-6, -106], [26, -146], [80, -76]]); fill(g, "#0d5560"); poly(g, [[26, -146], [44, -121], [33, -125], [26, -116], [17, -124], [8, -121]]); fill(g, "#fff"); g.restore();
+  for (const [s, k] of [[-1, 0], [1, 1]]) { g.save(); g.translate(s * 134, -160); g.beginPath(); g.moveTo(-34, 0); g.lineTo(34, 0); line(g, "#4a0820", 7); if (k) { g.beginPath(); g.moveTo(-14, 4); g.lineTo(-14, 66); line(g, "#c98a4b", 8); rr(g, -32, 60, 36, 18, 5); fill(g, "#b9c4ce"); g.beginPath(); g.moveTo(22, 4); g.lineTo(22, 58); line(g, "#ffc233", 7); g.beginPath(); g.moveTo(22, 56); g.lineTo(22, 84); line(g, "#b9c4ce", 5); } else { g.beginPath(); g.moveTo(-22, 4); g.quadraticCurveTo(-34, 40, -14, 56); g.moveTo(-2, 4); g.quadraticCurveTo(10, 40, -10, 56); line(g, "#0fa39a", 8); g.beginPath(); g.moveTo(-14, 56); g.lineTo(-13, 80); g.moveTo(-10, 56); g.lineTo(-11, 80); line(g, "#b9c4ce", 6); g.beginPath(); g.moveTo(24, 4); g.lineTo(24, 70); line(g, "#c98a4b", 6); } g.restore(); }
+  g.fillStyle = "#a35a2a"; g.fillRect(-w, 92, w * 2, 26); g.fillStyle = "#c4733a"; g.fillRect(-w, 92, w * 2, 6); g.fillStyle = "#5c0c2a"; g.fillRect(-w, 118, w * 2, h);
+};
+const flame = (x, y, big) => {
+  const f = calm ? 1 : 1 + Math.sin(now / 37) * .12 + Math.sin(now / 23) * .08, l = big ? 82 : 32;
+  g.save(); g.translate(x, y); g.rotate(.62);
+  g.fillStyle = grad(g, 0, l + 12, 0, l + 130, "#dfe7ee", "#76848f"); g.fillRect(-9, l + 6, 18, 34); rr(g, -15, l + 38, 30, 120, 9); fill(g, "#0fa39a"); g.fillStyle = "#0b7f79"; g.fillRect(5, l + 46, 10, 104);
+  [["rgba(255,122,47,.9)", 19, 1], ["#ffc233", 12, .8], ["#e9fbff", 6, .5]].forEach(([c, w, k]) => { const t = l * (1 - k * f); g.beginPath(); g.moveTo(-w * .55, l + 6); g.quadraticCurveTo(-w * 1.2, mix(l, t, .45), 0, t); g.quadraticCurveTo(w * 1.2, mix(l, t, .45), w * .55, l + 6); g.closePath(); fill(g, c); });
+  g.restore();
+};
+const drawMelt = dt => {
+  const hot = ptr.down && Math.hypot(ptr.x, ptr.y - 46) < 100 && !st.done;
+  if (hot) { st.t = Math.min(1, st.t + dt / 3.4); if (rnd() < .4) toss(1, ptr.x, ptr.y, {k: "spark", c: ["#ffd978", "#ff7a2f"], g: -60, life: .7, s0: 3, s1: 6}); if (st.t >= 1) melted(); }
+  else if (!st.done && !tweens.length) st.t = Math.max(0, st.t - dt / 16);
+  fire(hot);
+  workshop();
+  const t = st.t, m = clamp((t - .35) / .65, 0, 1);
+  if (t > .05) { const q = g.createRadialGradient(0, 40, 10, 0, 40, 190); q.addColorStop(0, "rgba(255,150,50," + .55 * t + ")"); q.addColorStop(1, "rgba(255,150,50,0)"); g.fillStyle = q; g.fillRect(-190, -150, 380, 380); }
+  oval(g, 4, 101, 104, 10); fill(g, "rgba(40,5,20,.45)");
+  g.beginPath(); g.moveTo(-104, 42); g.bezierCurveTo(-98, 92, -56, 102, 0, 102); g.bezierCurveTo(56, 102, 98, 92, 104, 42); g.closePath(); fill(g, grad(g, -100, 0, 100, 0, "#f0b98a", "#d98a55", "#a65a30"));
+  oval(g, 0, 42, 104, 30); fill(g, "#f4c79d"); oval(g, 0, 44, 90, 23); fill(g, "#7a3a20");
+  const c1 = blend("#f4f8fb", "#fff2b0", t), c2 = blend("#8b99a8", "#ff8a2c", t);
+  g.save(); g.beginPath(); g.rect(-120, -80, 240, 124); g.ellipse(0, 44, 90, 23, 0, 0, Math.PI); g.clip();
+  if (m > 0) { oval(g, 0, 48, 78 * m, 17 * m); fill(g, grad(g, -60, 34, 60, 62, c1, c2)); }
+  if (m < 1) LUMPS.forEach(([x, y, r]) => { const k = 1 - m * m, yy = mix(48, 26 + y, k), wob = !calm && t > .3 ? Math.sin(now / 90 + x) * t : 0; const rn = seeded(r * 97 + 3), q = []; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .2, d = r * mix(1.04, .8 + rn() * .42, k * (1 - t * .6)); q.push([x * mix(1.15, 1, k) + Math.cos(a) * d * mix(1.25, 1, k), yy + Math.sin(a) * (d * k + wob)]); }
+    const mid = [x - r * .12, yy - r * .16 * k], tone = [c2, blend("#66747f", "#ff7a2f", t), blend("#7d8b97", "#ff8a2c", t), blend("#aab6c1", "#ffb347", t), blend("#dfe7ee", "#ffe39a", t), "#fff", blend("#eef3f7", "#fff2b0", t), blend("#b9c4ce", "#ffc76a", t)];
+    poly(g, q); line(g, blend("#55626e", "#c9501a", t), 3); q.forEach((v, i) => { poly(g, [mid, v, q[(i + 1) % 8]]); fill(g, tone[i]); line(g, tone[i], .8); }); });
+  else { oval(g, -26, 43, 22, 4); fill(g, "rgba(255,255,255,.85)"); }
+  g.restore();
+  if (!st.done) flame(ptr.down ? ptr.x : 122, ptr.down ? ptr.y + 4 : 74, ptr.down);
+  const lab = st.done ? "Molten" : HEAT.filter(q => t >= q[0]).pop()[1];
+  g.font = "19px " + F; const lw = Math.max(180, g.measureText(lab).width + 34); rr(g, -lw / 2, -62, lw, 44, 10); fill(g, "#fff3df"); g.save(); g.clip(); g.fillStyle = grad(g, -lw / 2, 0, lw / 2, 0, "#ffc233", "#ff5a2f"); g.fillRect(-lw / 2, -26, lw * t, 8); g.restore(); g.fillStyle = "#3a0b1d"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(lab, 0, -43);
+};
+
+/* ================= 4. hammer ================= */
+const HITS = 9, WORDS = ["Tink", "Tonk", "Tinkle", "Clonk", "That was a thumb", "Bonk", "Elegant", "Violent, but elegant", "Tink!"];
+const startHammer = () => {
+  setScene("hammer", {n: 0, bend: 0, sw: 1, hx: 60, hy: 60, hot: 1, squash: 0, done: false}, "A bar of silver on an anvil");
+  document.body.style.setProperty("--bg", COL.forge[0]); go(st, "hot", .05, 2600);
+  panel("Now hit it", "Tap the silver. It can take it.", [], () => { const hit = () => { if (scene === "hammer" && !st.done) { strike(rnd(-50, 50), 30); later(150, hit); } }; hit(); });
+};
+const strike = (x, y) => {
+  if (st.done) return;
+  st.n++; st.hx = clamp(x, -130, 130); st.hy = clamp(y, -60, 74); st.sw = 0; go(st, "sw", 1, 130, t => t * t); sfx.tink();
+  st.squash = 1; go(st, "squash", 0, 260); go(st, "bend", st.n / HITS, 240, bounce);
+  toss(12, st.hx, st.hy, {k: "spark", c: ["#fff", "#ffd978", "#ff7a2f"], v1: 320, life: .7, s0: 3, s1: 7});
+  say(WORDS[(st.n - 1) % WORDS.length], st.hx, st.hy - 74, 28);
+  if (st.n >= HITS) { const s = st; s.done = true; later(700, () => { if (st !== s) return; sfx.shine(); toss(30, 0, 10, {k: "spark", c: ["#fff", "#ffd978"], g: 120}); panel("It's round. Mostly", "A bit grubby, though. Is that writing on it?", [["Give it a rub", startPolish]]); }); }
+};
+const drawHammer = () => {
+  workshop();
+  g.save(); g.translate(0, 0);
+  poly(g, [[-66, 118], [66, 118], [44, 98], [36, 84], [-36, 84], [-44, 98]]); fill(g, "#3b4652"); poly(g, [[-104, 70], [92, 70], [84, 90], [-60, 90]]); fill(g, "#66747f"); g.fillStyle = "#97a5b0"; g.fillRect(-104, 66, 196, 7); poly(g, [[92, 66], [138, 72], [90, 84]]); fill(g, "#7d8b97"); g.restore();
+  const r0 = 56, len = TAU * r0, th = mix(1.5, TAU, clamp(st.bend, 0, 1)), r = len / th, T = 22, base = 66 - T / 2 + st.squash * 2, cy = base - r;
+  const a0 = Math.PI / 2 - th / 2, a1 = Math.PI / 2 + th / 2, closed = st.bend >= .999, jit = (1 - clamp(st.bend, 0, 1)) * .9 + .6, rn = seeded(77);
+  const p = []; const n = 46; for (let i = 0; i <= n; i++) { const a = mix(a0, a1, i / n), q = r + (closed && (i === 0 || i === n) ? 0 : (rn() - .5) * jit * 2); p.push([Math.cos(a) * q, cy + Math.sin(a) * q]); }
+  const path = (dy = 0) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1] + dy) : g.moveTo(q[0], q[1] + dy)); if (closed) g.closePath(); };
+  path(); line(g, blend("#46525e", "#a33a10", st.hot), T + 4); path(); line(g, grad(g, -100, cy - r, 100, base, blend("#e3eaf0", "#ffe39a", st.hot), blend("#9aa8b5", "#ff9a3c", st.hot), blend("#d3dce4", "#ffc76a", st.hot)), T); path(-T * .26); line(g, "rgba(255,255,255,.55)", 3.5);
+  if (!st.done || st.sw < 1) { const x = st.hx, y = st.hy, lift = ptr.down && st.sw >= 1 ? 0 : 1; g.save(); g.translate(x + 74, y - 6); g.rotate(mix(-.75, 0, 0) + (st.sw < 1 ? mix(.85, 0, st.sw) : lift * .5)); g.beginPath(); g.moveTo(-66, -4); g.lineTo(72, 10); line(g, "#7a3f16", 15); line(g, "#c98a4b", 10); g.fillStyle = grad(g, -90, 0, -56, 0, "#eef3f7", "#8593a0"); rr(g, -90, -40, 34, 62, 6); g.fill(); g.fillStyle = "#5e6b76"; rr(g, -92, 12, 38, 11, 4); g.fill(); g.restore(); }
+};
+
+/* ================= 5. polish ================= */
+const RR = 112, RT = 50, CELLS = 48;
+const startPolish = () => {
+  setScene("polish", {cells: Array(CELLS).fill(0), rubs: [], got: 0, clean: 0, zoom: 0, done: false, rs: 0}, "A grubby silver ring with something engraved on it");
+  panel("Rub it shiny", "Go all the way round. The ring has something to say.", [], shiny);
+};
+const engrave = c => {
+  const t = ("Cusco, Peru \u2022 " + (word("words") || "you & me") + " \u2022 ").toUpperCase(), ch = [...t], round = TAU * (RR - 1);
+  let z = 32; c.font = z + "px " + F; let ws = ch.map(k => c.measureText(k).width), sum = ws.reduce((a, b) => a + b, 0);
+  if (sum > round * .9) { const k = round * .9 / sum; z *= k; ws = ws.map(w => w * k); sum *= k; c.font = z + "px " + F; }
+  const gap = (round - sum) / ch.length; let a = -Math.PI / 2 - (ws.slice(0, 11).reduce((x, y) => x + y, 0) + gap * 10) / 2 / (RR - 1);
+  c.textAlign = "center"; c.textBaseline = "middle";
+  ch.forEach((k, i) => { const q = a + ws[i] / 2 / (RR - 1); c.save(); c.rotate(q + Math.PI / 2); c.translate(0, -(RR - 1)); c.fillStyle = "rgba(255,255,255,.9)"; c.fillText(k, 1.2, 1.6); c.fillStyle = "#34424f"; c.fillText(k, 0, 0); c.restore(); a += (ws[i] + gap) / (RR - 1); });
+};
+const grime = () => {
+  const k = U * D, z = 300;
+  if (!st.cv || st.k !== k) {
+    st.k = k; st.cv = document.createElement("canvas"); st.cv.width = st.cv.height = Math.ceil(z * k); const c = st.c = st.cv.getContext("2d"), r = seeded(5); c.setTransform(k, 0, 0, k, z / 2 * k, z / 2 * k);
+    c.save(); c.beginPath(); c.arc(0, 0, RR + RT / 2 + 1, 0, TAU); c.arc(0, 0, RR - RT / 2 - 1, TAU, 0, true); c.clip(); c.fillStyle = grad(c, -120, -120, 120, 120, "#8a7a72", "#4d4245", "#6f625c"); c.fillRect(-150, -150, 300, 300);
+    for (let i = 0; i < 150; i++) { const a = r() * TAU, q = RR + (r() - .5) * RT; oval(c, Math.cos(a) * q, Math.sin(a) * q, 4 + r() * 11, 3 + r() * 7, r() * 3); c.fillStyle = r() < .5 ? "rgba(35,22,28,.28)" : "rgba(190,165,145,.2)"; c.fill(); }
+    c.restore(); c.beginPath(); c.arc(0, 0, RR + RT / 2, 0, TAU); line(c, "#3b3034", 3); c.beginPath(); c.arc(0, 0, RR - RT / 2, 0, TAU); line(c, "#3b3034", 3);
+    st.rubs.forEach(q => wipe(c, q[0], q[1]));
+  }
+  return st.cv;
+};
+const wipe = (c, x, y) => { c.globalCompositeOperation = "destination-out"; const q = c.createRadialGradient(x, y, 8, x, y, 34); q.addColorStop(0, "rgba(0,0,0,.95)"); q.addColorStop(.6, "rgba(0,0,0,.75)"); q.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = q; c.fillRect(x - 34, y - 34, 68, 68); c.globalCompositeOperation = "source-over"; };
+const rub = (x, y) => {
+  if (st.done) return;
+  const d = Math.hypot(x, y); if (d < RR - RT / 2 - 20 || d > RR + RT / 2 + 22) return;
+  const a = Math.atan2(y, x), k = RR / (d || 1), px = mix(x, x * k, .6), py = mix(y, y * k, .6);
+  grime(); wipe(st.c, px, py); st.rubs.push([px, py]);
+  const i0 = Math.round(a / TAU * CELLS); for (let i = -1; i <= 1; i++) { const q = ((i0 + i) % CELLS + CELLS) % CELLS; st.cells[q] = Math.min(3, st.cells[q] + 1); }
+  st.got = st.cells.reduce((s, v) => s + v, 0) / CELLS / 3;
+  if (rnd() < .25) toss(1, px, py, {k: "spark", c: ["#fff"], v1: 90, g: 60, life: .6, s0: 3, s1: 6});
+  if (now - st.rs > 80) { st.rs = now; sfx.rub(); }
+  if (st.got > .86) shiny();
+};
+const shiny = () => {
+  if (st.done) return; st.done = true; st.got = 1; go(st, "clean", 1, 700); sfx.shine(); toss(40, 0, 0, {k: "spark", c: ["#fff", "#ffd978"], g: 60, v1: 340});
+  cv.setAttribute("aria-label", "A shining silver ring engraved Cusco, Peru, " + (word("words") || "you and me"));
+  panel("Cusco, Peru", "Now, what do you see through the middle?", [["Look through the ring", through]]);
+};
+const through = () => { if (st.zoom) return; sfx.boom(); $("choices").hidden = true; go(st, "zoom", 1, 1500, t => t * t * t, startReveal); };
+const drawPolish = () => {
+  const w = W / U / 2 + 4, h = H / U / 2 + 4, k = 1 + st.zoom * (Math.hypot(w, h) / (RR - RT / 2) * 1.25);
+  rays("#0b6470", "#0d707c", 0, 0);  g.fillStyle = grad(g, 0, h * .55, 0, h, "rgba(8,79,88,0)", "#084f58"); g.fillRect(-w, h * .55, w * 2, h);
+  g.save(); g.scale(k, k);
+  g.save(); g.beginPath(); g.arc(0, 0, RR - RT / 2 + 1, 0, TAU); g.clip(); g.scale(1 / k, 1 / k); g.setTransform(D, 0, 0, D, 0, 0); drawView(0); g.restore();
+  const veil = (1 - st.got) * .97; if (veil > 0) { oval(g, 0, 0, RR - RT / 2 + 1, RR - RT / 2 + 1); g.globalAlpha = veil; fill(g, "#063c44"); g.globalAlpha = 1; }
+  g.beginPath(); g.arc(4, 7, RR, 0, TAU); g.save(); g.globalAlpha = .3 * (1 - st.zoom); line(g, "#02262b", RT); g.restore();
+  silver(g, 0, 0, RR, RT); engrave(g);
+  if (st.clean < 1) { g.globalAlpha = 1 - st.clean; g.drawImage(grime(), -150, -150, st.cv.width / st.k, st.cv.height / st.k); g.globalAlpha = 1; }
+  if (st.done && !st.zoom) { const q = calm ? .8 : Math.abs(Math.sin(now / 420)); glint(-92, -88, 24 * q); glint(98, 74, 17 * (1 - q)); }
+  g.restore();
+};
+
+/* ================= 6. the view, and the reveal ================= */
+let view = null;
+const buildView = () => {
+  const c0 = document.createElement("canvas"); c0.width = Math.ceil(W * D); c0.height = Math.ceil(H * D);
+  const c = c0.getContext("2d"), r = seeded(41), u = clamp(H / 420, .7, 1.7); c.scale(D, D);
+  c.fillStyle = grad(c, 0, 0, 0, H * .75, "#1289a7", "#5cc0bd", "#ffd98f", "#ff9f6e"); c.fillRect(0, 0, W, H);
+  const sx = W * .5, sy = H * .47, q = c.createRadialGradient(sx, sy, 10, sx, sy, 230 * u); q.addColorStop(0, "rgba(255,250,215,.95)"); q.addColorStop(.3, "rgba(255,236,170,.55)"); q.addColorStop(1, "rgba(255,220,140,0)"); c.fillStyle = q; c.fillRect(0, 0, W, H);
+  const range = (y, amp, seed, col, step) => { const n = seeded(seed), p = [[-20, H], [-20, y]]; for (let x = -20, k = 0; x < W + step; x += step * mix(.6, 1.2, n()), k++) p.push([x, y - (k % 2 ? amp * mix(.6, 1.1, n()) : amp * n() * .35)]); p.push([W + 20, y], [W + 20, H]); poly(c, p); fill(c, col); };
+  range(H * .56, 40 * u, 11, "#8fb9c2", 46 * u);
+  const peak = (x, y, w, h) => { poly(c, [[x - w, y], [x - w * .62, y - h * .34], [x - w * .3, y - h * .62], [x, y - h], [x + w * .34, y - h * .55], [x + w * .62, y - h * .36], [x + w, y]]); fill(c, "#5f8fa3"); poly(c, [[x, y - h], [x + w * .34, y - h * .55], [x + w * .62, y - h * .36], [x + w, y], [x + w * .5, y], [x + w * .3, y - h * .22], [x + w * .2, y - h * .3], [x + w * .1, y - h * .5]]); fill(c, "#47748a"); poly(c, [[x, y - h], [x + w * .27, y - h * .64], [x + w * .17, y - h * .58], [x + w * .1, y - h * .66], [x + w * .02, y - h * .52], [x - w * .08, y - h * .63], [x - w * .17, y - h * .54], [x - w * .27, y - h * .65]]); fill(c, "#fff"); poly(c, [[x, y - h], [x + w * .27, y - h * .64], [x + w * .17, y - h * .58], [x + w * .1, y - h * .66]]); fill(c, "#d5e8ef"); };
+  peak(W * .16, H * .66, 150 * u, 205 * u); peak(W * .87, H * .66, 170 * u, 185 * u);
+  range(H * .69, 46 * u, 23, "#3f7f74", 90 * u);
+  const hill = (y, d, col) => { c.beginPath(); c.moveTo(-5, y + d); c.quadraticCurveTo(W * .3, y - d, W * .62, y + d * .3); c.quadraticCurveTo(W * .85, y + d, W + 5, y - d * .3); c.lineTo(W + 5, H + 5); c.lineTo(-5, H + 5); c.closePath(); fill(c, col); };
+  for (let i = 0; i < 5; i++) hill(H * .69 + i * 9 * u, 15 * u, ["#5fa85a", "#4c9450", "#66b05c", "#4a8f4c", "#57a054"][i]);
+  const house = (x, y, w, h) => { c.fillStyle = "#fbead4"; c.fillRect(x, y - h, w, h); c.fillStyle = "#e3c6a6"; c.fillRect(x + w * .72, y - h, w * .28, h); poly(c, [[x - 3 * u, y - h], [x + w * .12, y - h - 11 * u], [x + w * .88, y - h - 11 * u], [x + w + 3 * u, y - h]]); fill(c, r() < .5 ? "#cf5a30" : "#b94a2a"); c.fillStyle = "#1f74b5"; if (r() < .6) c.fillRect(x + w * .2, y - h * .62, w * .28, h * .62); else { c.fillRect(x + w * .16, y - h * .75, w * .18, h * .34); c.fillRect(x + w * .46, y - h * .75, w * .18, h * .34); } };
+  for (let x = -14; x < W; ) { const w = mix(24, 36, r()) * u; house(x, H * .8 + Math.sin(x / 60) * 5, w, mix(15, 23, r()) * u); x += w * .97; }
+  const kx = W * .33, ky = H * .83; c.fillStyle = "#c9875f"; c.fillRect(kx - 26 * u, ky - 52 * u, 52 * u, 56 * u); for (const s of [-1, 1]) { const x = kx + s * 32 * u; c.fillStyle = "#b9744d"; c.fillRect(x - 11 * u, ky - 72 * u, 22 * u, 76 * u); c.fillStyle = "#5a2a22"; rr(c, x - 4 * u, ky - 66 * u, 8 * u, 15 * u, 4 * u); c.fill(); c.beginPath(); c.arc(x, ky - 72 * u, 12 * u, Math.PI, 0); fill(c, "#d9a077"); c.fillRect(x - 1.2 * u, ky - 94 * u, 2.4 * u, 11 * u); } c.beginPath(); c.arc(kx, ky - 52 * u, 18 * u, Math.PI, 0); fill(c, "#b9744d"); rr(c, kx - 8 * u, ky - 30 * u, 16 * u, 36 * u, 8 * u); fill(c, "#5a2a22");
+  for (let x = -20; x < W; ) { const w = mix(34, 50, r()) * u; house(x, H * .895 + Math.sin(x / 45) * 4, w, mix(22, 33, r()) * u); x += w * .98; }
+  const cloth = H * .885; woven(c, 0, cloth, W, H - cloth - 2, .62 * u); c.fillStyle = "#a5123f"; c.fillRect(0, H - 9, W, 10);
+  const nf = Math.ceil(W / (26 * u)), sag = x => 8 * u + Math.sin(x / W * Math.PI) * 26 * u; c.beginPath(); for (let i = 0; i <= 30; i++) { const x = W * i / 30; i ? c.lineTo(x, sag(x)) : c.moveTo(x, sag(x)); } line(c, "#3a0b1d", 2);
+  for (let i = 0; i < nf; i++) { const x = (i + .5) * W / nf, y = sag(x), s = 9.5 * u; poly(c, [[x - s, y], [x + s, y], [x, y + s * 2]]); fill(c, PARTY[i % PARTY.length]); }
+  view = {c: c0, W, H, D, u};
+};
+const drawView = big => {                                   // drawn in css px from the top left
+  if (!view || view.W !== W || view.H !== H || view.D !== D) buildView();
+  g.drawImage(view.c, 0, 0, W, H);
+  const u = view.u, cx = W / 2, cy = H * .36, R = Math.min(64 * u, W * .17), T = R * .34, d = R * .62, bob = calm ? 0 : Math.sin(now / 900) * 4, tr = calm ? 0 : Math.sin(now / 1400) * .25, k = mix(.8, 1, big);
+  g.save(); g.translate(cx, cy + bob); g.scale(k, k);
+  silver(g, -d, 0, R, T, tr); silver(g, d, 0, R, T, -tr);
+  const e = Math.sqrt(R * R - d * d); g.save(); oval(g, 0, -e, T * 1.05, T * 1.05); g.clip(); silver(g, -d, 0, R, T, tr); g.restore();
+  g.restore();
+  const s = .72 * u; st.lx = Math.min(W - 58 * u, W * .8); st.ly = H * .885 - 84 * s; st.ls = s;
+  g.save(); g.beginPath(); g.rect(0, 0, W, H * .885); g.clip(); g.translate(st.lx, st.ly - (st.hop || 0) * 14); g.scale(s, s); g.rotate(calm ? 0 : Math.sin(now / 1000) * .02); llama(g, {tassel: 1, talk: st.talk}); g.restore();
+};
+const SASS = ["Hum.", "I prefer gold.", "Not a reindeer.", "Mind the hair.", "I'm the best man.", "Any dessert left?"];
+const boom = (x, y) => { sfx.boom(); const c = pick([["#fff", "#ffc233"], ["#ff5fa0", "#fff"], ["#3ff0d8", "#fff"], ["#ff7a2f", "#ffc233"]]); toss(46, x, y, {k: "spark", c, v0: 120, v1: 250, g: 70, s0: 4, s1: 8, life: 1.5, drag: .55}); };
+const startReveal = () => {
+  setScene("reveal", {big: 0, talk: 0, hop: 0, sass: 0}, "Dawn over the rooftops of Cusco, with two silver rings linked together in the sky and a llama in tassels. Tap for fireworks.");
+  document.body.classList.add("done");
+  const n = word("note"), f = word("from"); $("note").textContent = [n, f].filter(Boolean).join("\n\n"); $("note").hidden = !(n || f); $("inside").hidden = false;
+  panel("We're making each other's rings", "In silver, by hand, in Cusco, Peru.\nThe one you just made was practice. I make your real one, and you make mine."); $("head").focus({preventScroll: true});
+  try { window.scrollTo(0, 0); } catch (e) {}
+  fit(); go(st, "big", 1, 900, bounce); sfx.tune();
+  const s = st, w = W / U / 2, h = H / U / 2;
+  toss(110, 0, -h * .2, {v0: 120, v1: 520, a0: -Math.PI, a1: 0, life: 3.4, g: 230});
+  for (let i = 0; i < (calm ? 1 : 7); i++) later(300 + i * 480, () => { if (st === s) boom(rnd(-w * .8, w * .8), rnd(-h * .85, -h * .1)); });
+};
+const tapView = (x, y) => {
+  const px = x * U + W / 2, py = y * U + H / 2;
+  if (Math.abs(px - st.lx) < 62 * st.ls && py > st.ly - 160 * st.ls && py < H * .9) { st.talk = 1; sfx.hum(); const s = st; later(700, () => { s.talk = 0; }); go(st, "hop", 1, 140, ease, () => go(s, "hop", 0, 200)); say(SASS[st.sass++ % SASS.length], x, (st.ly - H / 2) / U - 170 * st.ls / U, 24); }
+  else boom(x, y);
+};
+
+/* ---------- pointer and keys ---------- */
+const at = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left - W / 2) / U, (e.clientY - b.top - H / 2) / U]; };
+const onTag = (x, y) => x > 20 && x < 122 && y > -100 && y < 28;
+let hold = null;
+const down = (x, y) => {
+  ptr.x = x; ptr.y = y; ptr.down = true;
+  if (scene === "gift") { y -= 4; if (st.on === -1) { if (onTag(x, y)) { hold = {at: now + 1500}; } else if (Math.abs(x) < 130 && y > -170 && y < 130) pullBow(); } else if (st.on === 3) { if (Math.abs(x) < 130 && y > -110 && y < 130) popBox(); } else if (!st.busy) rip(x, y); }
+  if (scene === "hammer") strike(x, y);
+  if (scene === "polish") rub(x, y);
+};
+const move = (x, y) => {
+  if (!ptr.down) return;
+  const d = Math.hypot(x - ptr.x, y - ptr.y), n = Math.min(24, Math.ceil(d / 13)), ox = ptr.x, oy = ptr.y;
+  if (hold && d > 14) hold = null;
+  for (let i = 1; i <= n; i++) { const px = mix(ox, x, i / n), py = mix(oy, y, i / n); if (scene === "gift" && st.on >= 0 && st.on < 3 && !st.busy) rip(px, py - 4); if (scene === "polish") rub(px, py); }
+  if (d > 2) { ptr.x = x; ptr.y = y; }
+};
+const up = tap => { if (hold) { hold = null; if (tap) pullBow(); } ptr.down = false; };
+cv.addEventListener("pointerdown", e => { if (e.isPrimary === false || scene === "reveal") return; try { cv.setPointerCapture(e.pointerId); } catch (x) {} down(...at(e)); });
+cv.addEventListener("pointermove", e => { if (e.isPrimary !== false) move(...at(e)); });
+cv.addEventListener("pointerup", () => up(true));
+cv.addEventListener("pointercancel", () => up(false));
+cv.addEventListener("click", e => { if (scene === "reveal") tapView(...at(e)); });
+cv.addEventListener("contextmenu", e => e.preventDefault());
+cv.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  if (scene === "gift") { if (st.on === -1) pullBow(); else if (st.on === 3) popBox(); else for (let i = 0; i < 6 && !st.busy; i++) { const q = pick(st.paper[st.on].cells); rip(q[0], q[1]); } }
+  else if (scene === "melt" && !st.done) { st.t = Math.min(1, st.t + .12); if (st.t >= 1) melted(); }
+  else if (scene === "hammer") strike(rnd(-60, 60), 34);
+  else if (scene === "polish" && !st.done) { const i = st.cells.findIndex(v => v < 3), a = i / CELLS * TAU; for (let k = 0; k < 7; k++) rub(Math.cos(a + k * .13) * RR, Math.sin(a + k * .13) * RR); }
+  else if (scene === "reveal") boom(rnd(-120, 120), rnd(-120, 0));
+});
+
+/* ---------- buttons and the hidden form ---------- */
+$("sound").onclick = () => { if (!loud && !startSound()) { $("sound").textContent = "No sound here"; return; } loud = !loud; if (!loud) fire(false); $("sound").textContent = loud ? "Turn sound off" : "Turn sound on"; $("sound").setAttribute("aria-pressed", String(loud)); if (loud) sfx.shine(); };
+$("again").onclick = () => { bits = []; pops = []; timers = []; tweens = []; startGift(); try { window.scrollTo(0, 0); } catch (e) {} $("head").focus({preventScroll: true}); };
+const FIELDS = ["to", "words", "note", "from"];
+const openSetup = () => { FIELDS.forEach(k => { $("f-" + k).value = mine[k] || GIFT[k] || ""; }); $("setup").hidden = false; $("f-to").focus(); };
+FIELDS.forEach(k => $("f-" + k).addEventListener("input", () => { mine[k] = $("f-" + k).value; try { localStorage.setItem("gift-words", JSON.stringify(mine)); } catch (e) {} }));
+const closeSetup = () => { $("setup").hidden = true; if (scene === "gift") wrapWords(); cv.focus({preventScroll: true}); };
+$("setupform").addEventListener("submit", e => { e.preventDefault(); closeSetup(); });
+$("setup").addEventListener("keydown", e => { if (e.key === "Escape") closeSetup(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { fire(false); up(false); } });
+
+/* ---------- size and frame ---------- */
+const fit = () => {
+  const b = $("pic").getBoundingClientRect(), w = Math.max(200, Math.round(b.width)), h = Math.max(180, Math.round(b.height)), d = clamp(window.devicePixelRatio || 1, 1, 2);
+  if (w !== W || h !== H || d !== D) { W = w; H = h; D = d; cv.width = Math.round(W * D); cv.height = Math.round(H * D); }
+  U = Math.min(W / 350, H / 390);
+};
+const DRAW = {gift: drawGift, clue: drawClue, melt: drawMelt, hammer: drawHammer, polish: drawPolish};
+let last = 0;
+const frame = t => {
+  requestAnimationFrame(frame);                            // asked for first, so one bad frame can't stop the page
+  const dt = clamp((t - last) / 1000, 0, .05); last = t; now += dt * 1000;
+  if (hold && now > hold.at) { hold = null; ptr.down = false; openSetup(); }
+  const due = timers.filter(q => q.at <= now); timers = timers.filter(q => q.at > now); due.forEach(q => q.fn());
+  const ended = []; for (const w of tweens) { const p = clamp((now - w.t) / w.ms, 0, 1); w.o[w.k] = p >= 1 ? w.b : mix(w.a, w.b, w.f(p)); if (p >= 1) ended.push(w); }
+  tweens = tweens.filter(w => !ended.includes(w)); ended.forEach(w => w.end && w.end());
+  g.setTransform(D, 0, 0, D, 0, 0);
+  if (scene === "reveal") drawView(st.big);
+  g.setTransform(U * D, 0, 0, U * D, W / 2 * D, H / 2 * D);
+  if (DRAW[scene]) DRAW[scene](dt);
+  drawBits(dt); drawPops(dt);
+};
+startGift();
+if (window.ResizeObserver) { const sizes = new ResizeObserver(fit); sizes.observe($("pic")); } else addEventListener("resize", fit);
+if (document.fonts && document.fonts.load) document.fonts.load("20px 'Lilita One'").then(() => { st.paper && st.paper.forEach(L => { L.cv = null; }); }).catch(() => {});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
